@@ -1,0 +1,492 @@
+﻿
+@{
+    ViewBag.Title = "Gizlilik Politikası";
+    Layout = null;
+}
+
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gizlilik Politikası - GüvenSim</title>
+
+    @Html.Partial("~/Views/Shared/_head_css.cshtml")
+
+    <style>
+        :root {
+            --primary: #C2410C;
+            --primary-dark: #9A3412;
+            --secondary: #EA580C;
+            --accent: #FB923C;
+            --background: #FFF7ED;
+            --text: #2D2A28;
+            --muted: #6B7280;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(
+                135deg,
+                #C2410C 0%,
+                #EA580C 48%,
+                #FB923C 100%
+            );
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .privacy-wrapper {
+            padding: 50px 15px;
+        }
+
+        .privacy-card {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, .16);
+        }
+
+        .privacy-header {
+            padding: 40px 35px;
+            background: linear-gradient(
+                135deg,
+                #FFF7ED,
+                #FFEDD5
+            );
+            text-align: center;
+            border-bottom: 1px solid #FED7AA;
+        }
+
+        .privacy-header h1 {
+            color: var(--primary);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .privacy-header p {
+            color: var(--muted);
+            margin-bottom: 0;
+            font-size: 15px;
+        }
+
+        .privacy-content {
+            padding: 40px 45px;
+            line-height: 1.85;
+            font-size: 15px;
+        }
+
+        .privacy-content h2 {
+            color: var(--primary);
+            font-size: 19px;
+            font-weight: 800;
+            margin-top: 32px;
+            margin-bottom: 14px;
+            padding-left: 13px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .privacy-content h3 {
+            color: var(--primary-dark);
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 22px;
+        }
+
+        .privacy-content p {
+            margin-bottom: 15px;
+        }
+
+        .privacy-content ul {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .privacy-content li {
+            margin-bottom: 8px;
+        }
+
+        .privacy-note {
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin: 25px 0;
+        }
+
+        .privacy-footer {
+            text-align: center;
+            padding: 22px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        @@media (max-width: 768px) {
+            .privacy-wrapper {
+                padding: 20px 12px;
+            }
+
+            .privacy-header {
+                padding: 30px 20px;
+            }
+
+            .privacy-header h1 {
+                font-size: 25px;
+            }
+
+            .privacy-content {
+                padding: 25px 20px;
+                font-size: 14px;
+            }
+
+            .privacy-content h2 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="privacy-wrapper">
+
+        <div class="privacy-card">
+
+            <div class="privacy-header">
+                <h1>Gizlilik Politikası</h1>
+
+                <p>
+                    <strong>GüvenSim</strong>
+                    <br />
+                    Hemşirelik Eğitim ve Klinik Simülasyon Mobil Uygulaması
+                </p>
+            </div>
+
+            <div class="privacy-content">
+
+                <h2>1. Amaç ve Kapsam</h2>
+
+                <p>
+                    Bu Gizlilik Politikası, GüvenSim mobil uygulamasını
+                    kullanan bireylerin kişisel verilerinin hangi amaçlarla
+                    toplandığını, işlendiğini, saklandığını ve korunduğunu
+                    açıklamak amacıyla hazırlanmıştır.
+                </p>
+
+                <p>
+                    GüvenSim, hemşirelik öğrencilerinin ve ilgili eğitim
+                    katılımcılarının klinik bilgi, karar verme ve
+                    değerlendirme becerilerini geliştirmeyi amaçlayan
+                    dijital eğitim ve simülasyon uygulamasıdır.
+                </p>
+
+                <p>
+                    Uygulama kapsamında eğitim videoları, klinik senaryolar,
+                    çoktan seçmeli ve açık uçlu sorular, kullanıcı
+                    değerlendirmeleri ve eğitim ilerleme süreçleri
+                    yönetilebilmektedir.
+                </p>
+
+                <p>
+                    Bu politika, GüvenSim uygulamasını kullanan
+                    tüm kullanıcılar için geçerlidir.
+                </p>
+
+                <h2>2. Toplanan Veriler</h2>
+
+                <p>
+                    Uygulamanın çalışması, kullanıcı hesaplarının
+                    yönetilmesi ve eğitim süreçlerinin değerlendirilmesi
+                    amacıyla aşağıdaki veri kategorileri işlenebilir.
+                </p>
+
+                <h3>2.1. Kimlik ve İletişim Bilgileri</h3>
+
+                <ul>
+                    <li>Ad ve soyad</li>
+                    <li>Telefon numarası</li>
+                    <li>Kullanıcı hesabı ve kullanıcı kimliği bilgileri</li>
+                    <li>Yetkilendirme ve hesap durum bilgileri</li>
+                </ul>
+
+                <h3>2.2. Kullanıcı Hesabı ve Güvenlik Bilgileri</h3>
+
+                <ul>
+                    <li>Hesap oluşturma ve giriş işlemlerine ilişkin kayıtlar</li>
+                    <li>Kimlik doğrulama ve oturum yönetimi bilgileri</li>
+                    <li>Şifre sıfırlama ve hesap kurtarma işlemleri</li>
+                    <li>Hesap güvenliğine ilişkin gerekli teknik kayıtlar</li>
+                </ul>
+
+                <p>
+                    Kullanıcı şifreleri, yetkisiz erişime karşı uygun
+                    teknik güvenlik yöntemleriyle korunmalıdır.
+                    Şifre sıfırlama işlemleri, kullanıcı hesabının
+                    güvenli biçimde yeniden erişilebilir hâle
+                    getirilmesi amacıyla gerçekleştirilir.
+                </p>
+
+                <h3>2.3. Eğitim ve Simülasyon Verileri</h3>
+
+                <ul>
+                    <li>Kullanıcının katıldığı eğitim ve simülasyon içerikleri</li>
+                    <li>İzlenen eğitim videolarına ilişkin ilerleme bilgileri</li>
+                    <li>Çoktan seçmeli sorulara verilen cevaplar</li>
+                    <li>Açık uçlu sorulara verilen yanıtlar</li>
+                    <li>Doğru ve yanlış cevap bilgileri</li>
+                    <li>Simülasyon tamamlama ve ilerleme kayıtları</li>
+                    <li>Eğitim performansı ve değerlendirme sonuçları</li>
+                </ul>
+
+                <p>
+                    Bu veriler, kullanıcıların eğitim süreçlerinin
+                    izlenmesi ve simülasyon sonuçlarının
+                    değerlendirilmesi amacıyla kullanılabilir.
+                </p>
+
+                <h3>2.4. Teknik Veriler</h3>
+
+                <p>
+                    Uygulamanın teknik işleyişi ve güvenliği için
+                    gerekli olduğu ölçüde aşağıdaki bilgiler işlenebilir:
+                </p>
+
+                <ul>
+                    <li>Cihaz ve işletim sistemi bilgileri</li>
+                    <li>Uygulama sürümü</li>
+                    <li>Hata ve performans kayıtları</li>
+                    <li>Güvenlik ve erişim kayıtları</li>
+                </ul>
+
+                <h2>3. Kişisel Verilerin Toplanma Yöntemleri</h2>
+
+                <p>
+                    Kişisel veriler, uygulamanın sunduğu işlevlere
+                    bağlı olarak aşağıdaki yöntemlerle elde edilebilir:
+                </p>
+
+                <ul>
+                    <li>Kullanıcı kayıt ve giriş işlemleri</li>
+                    <li>Mobil uygulama üzerinden verilen soru cevapları</li>
+                    <li>Simülasyon ve eğitim ilerleme kayıtları</li>
+                    <li>Şifre sıfırlama ve SMS işlemleri</li>
+                    <li>Uygulamanın çalışması sırasında oluşan teknik kayıtlar</li>
+                </ul>
+
+                <p>
+                    Kişisel veriler, 6698 sayılı Kişisel Verilerin
+                    Korunması Kanunu (KVKK) kapsamında ilgili
+                    işleme şartlarına dayanılarak işlenir.
+                    Açık rıza gerektiren faaliyetlerde kullanıcıdan
+                    ayrıca açık rıza alınır.
+                </p>
+
+                <h2>4. Kişisel Verilerin İşlenme Amaçları</h2>
+
+                <ul>
+                    <li>Kullanıcı hesaplarını oluşturmak ve yönetmek</li>
+                    <li>Kullanıcıların güvenli giriş yapmasını sağlamak</li>
+                    <li>Şifre sıfırlama işlemlerini gerçekleştirmek</li>
+                    <li>Eğitim videolarını ve klinik simülasyonları sunmak</li>
+                    <li>Sorulara verilen cevapları kaydetmek</li>
+                    <li>Simülasyon ilerlemesini ve tamamlanma durumunu takip etmek</li>
+                    <li>Eğitim sonuçlarını değerlendirmek</li>
+                    <li>Uygulamanın güvenliğini ve teknik sürekliliğini sağlamak</li>
+                    <li>Yetkili kullanıcıların yönetim işlemlerini gerçekleştirmek</li>
+                    <li>Uygun hukuki şartlar altında bilimsel araştırma ve eğitim değerlendirmelerini desteklemek</li>
+                </ul>
+
+                <h2>5. Eğitim ve Simülasyon Kayıtları</h2>
+
+                <p>
+                    GüvenSim uygulamasında kullanıcılar, belirli bir
+                    sırayla sunulan eğitim videolarını ve klinik
+                    senaryoları tamamlayabilir.
+                </p>
+
+                <p>
+                    Simülasyon kapsamında verilen cevaplar,
+                    doğru veya yanlış cevap durumları ve
+                    tamamlanan eğitim aşamaları kullanıcı hesabıyla
+                    ilişkilendirilerek kaydedilebilir.
+                </p>
+
+                <p>
+                    Bu kayıtlar, eğitim sürecinin devam ettirilmesi,
+                    kullanıcı ilerlemesinin takip edilmesi ve
+                    eğitim performansının değerlendirilmesi için
+                    kullanılabilir.
+                </p>
+
+                <h2>6. SMS ve Şifre Sıfırlama İşlemleri</h2>
+
+                <p>
+                    Uygulamada kullanıcıların hesaplarına yeniden
+                    erişebilmesini sağlamak amacıyla SMS tabanlı
+                    şifre sıfırlama işlemleri kullanılabilir.
+                </p>
+
+                <p>
+                    Bu işlemler sırasında telefon numarası,
+                    yalnızca ilgili hesap işleminin gerçekleştirilmesi
+                    ve gerekli güvenlik kontrollerinin sağlanması
+                    amacıyla işlenir.
+                </p>
+
+                <p>
+                    SMS hizmetinin dış hizmet sağlayıcı aracılığıyla
+                    sunulması durumunda, işlem için gerekli
+                    telefon numarası ve mesaj bilgileri ilgili
+                    hizmet sağlayıcıya aktarılabilir.
+                </p>
+
+                <h2>7. Verilerin Saklanması ve Güvenliği</h2>
+
+                <p>
+                    Kullanıcı verilerinin güvenliğinin sağlanması
+                    amacıyla, işlenen verilerin niteliğine ve
+                    ilgili risklere uygun teknik ve idari
+                    tedbirler uygulanır.
+                </p>
+
+                <p>
+                    Bu tedbirler kapsamında yetkilendirme,
+                    erişim kontrolü, güvenli veri iletişimi,
+                    kullanıcı hesabı güvenliği ve sistem
+                    erişimlerinin sınırlandırılması gibi
+                    yöntemler kullanılabilir.
+                </p>
+
+                <p>
+                    Kişisel verilere erişim, ilgili görev ve
+                    yetkiler kapsamında sınırlandırılır.
+                    Veriler yetkisiz erişim, kayıp ve
+                    hukuka aykırı işleme risklerine karşı korunur.
+                </p>
+
+                <h2>8. Kişisel Verilerin Paylaşılması</h2>
+
+                <p>
+                    Kişisel veriler, uygulamanın işletilmesi
+                    ve hukuki yükümlülüklerin yerine getirilmesi
+                    için gerekli olduğu ölçüde, uygun hukuki
+                    şartlar çerçevesinde paylaşılabilir.
+                </p>
+
+                <p>
+                    Bu kapsamda veriler aşağıdaki taraflara
+                    aktarılabilir:
+                </p>
+
+                <ul>
+                    <li>Yetkilendirilmiş uygulama yöneticileri</li>
+                    <li>Görevleri kapsamında yetkili eğitim ve araştırma personeli</li>
+                    <li>Gerekli teknik hizmet sağlayıcıları</li>
+                    <li>SMS hizmet sağlayıcıları</li>
+                    <li>Mevzuat gereği yetkili kamu kurum ve kuruluşları</li>
+                </ul>
+
+                <p>
+                    Kişisel veriler reklam veya pazarlama amacıyla
+                    üçüncü taraflara satılmaz.
+                </p>
+
+                <h2>9. Verilerin Saklama Süresi</h2>
+
+                <p>
+                    Kişisel veriler, işlenme amaçlarının gerektirdiği
+                    süre boyunca ve ilgili mevzuatta öngörülen
+                    saklama yükümlülükleri çerçevesinde muhafaza edilir.
+                </p>
+
+                <p>
+                    Saklama süresi sona eren veya işlenmesini
+                    gerektiren sebepler ortadan kalkan veriler,
+                    yürürlükteki mevzuata uygun olarak silinir,
+                    yok edilir veya anonim hâle getirilir.
+                </p>
+
+                <h2>10. Kullanıcı Hakları</h2>
+
+                <p>
+                    Kullanıcılar, KVKK'nın 11. maddesi kapsamında
+                    kişisel verileriyle ilgili olarak aşağıdaki
+                    haklara sahiptir:
+                </p>
+
+                <ul>
+                    <li>Kişisel verilerinin işlenip işlenmediğini öğrenme</li>
+                    <li>İşlenmişse buna ilişkin bilgi talep etme</li>
+                    <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+                    <li>Verilerin aktarıldığı üçüncü kişileri öğrenme</li>
+                    <li>Eksik veya yanlış verilerin düzeltilmesini isteme</li>
+                    <li>Kanuni şartlar kapsamında silinmesini veya yok edilmesini isteme</li>
+                    <li>İlgili düzeltme ve silme işlemlerinin aktarılan üçüncü kişilere bildirilmesini isteme</li>
+                    <li>Yalnızca otomatik sistemlerle yapılan analizler sonucunda aleyhine ortaya çıkan sonuçlara itiraz etme</li>
+                    <li>Kanuna aykırı işleme nedeniyle zarara uğraması hâlinde zararın giderilmesini talep etme</li>
+                </ul>
+
+                <p>
+                    Kullanıcılar, kişisel verilerine ilişkin
+                    taleplerini veri sorumlusuna iletebilir.
+                    Açık rızaya dayalı işlemlerde verilen
+                    açık rıza geri alınabilir.
+                </p>
+
+                <h2>11. Gizlilik Politikasında Değişiklikler</h2>
+
+                <p>
+                    Bu Gizlilik Politikası, uygulamanın
+                    işlevlerinde, veri işleme faaliyetlerinde
+                    veya ilgili mevzuatta meydana gelen
+                    değişikliklere bağlı olarak güncellenebilir.
+                </p>
+
+                <p>
+                    Güncel politika uygulama veya ilgili
+                    resmî bilgilendirme kanalları üzerinden
+                    erişilebilir hâlde tutulur.
+                </p>
+
+                <h2>12. İletişim ve Veri Sorumlusu</h2>
+
+                <p>
+                    Gizlilik politikası, kişisel verilerin
+                    korunması ve kullanıcı haklarıyla ilgili
+                    talepler için veri sorumlusuna
+                    başvurulabilir.
+                </p>
+
+                <div class="privacy-note">
+                    <strong>Uygulama:</strong> GüvenSim
+                    <br />
+                    <strong>Veri Sorumlusu:</strong>
+                    Bera Arge Yazılım 
+                    <br />
+                    <strong>İletişim E-postası:</strong>
+                    info@berayazilim.net
+                    <br />
+                    <strong>İletişim Adresi:</strong>
+                    Fatih Sultan Mah. 2366 Sok. No:23 Etimesgut/ANKARA
+                    <br />
+                    <strong>Son Güncelleme:</strong>
+                    16.11.2026
+                </div>
+
+            </div>
+        </div>
+
+        <div class="privacy-footer">
+            &copy; @DateTime.Now.Year
+            Bera Yazılım. Tüm Hakları Saklıdır.
+        </div>
+
+    </div>
+
+    @Html.Partial("~/Views/Shared/_vendor_scripts.cshtml")
+
+</body>
+</html>

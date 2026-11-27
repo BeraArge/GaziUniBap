@@ -37,6 +37,9 @@ namespace DataAccessLayer.Migrations
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
                     b.Property<List<Dictionary<string, string>>>("SoruCevap")
                         .HasColumnType("jsonb");
 
@@ -102,13 +105,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Index",
                             Address = "/Home/Index",
                             Controller = "Home",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3609),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5017),
                             Icon = "fas fa-home",
                             Menu = 1,
                             Name = "Ana Sayfa",
                             ParentId = 0,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3612)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5020)
                         },
                         new
                         {
@@ -116,13 +119,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Index",
                             Address = "Index",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3616),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5022),
                             Icon = "icon-user-lock",
                             Menu = 1,
                             Name = "Rol Yönetimi",
                             ParentId = 0,
                             Type = "Category",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3616)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5023)
                         },
                         new
                         {
@@ -130,13 +133,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Create",
                             Address = "/Role/Create",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3618),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5024),
                             Icon = "",
                             Menu = 1,
                             Name = "Rol Ekle",
                             ParentId = 2,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3618)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5025)
                         },
                         new
                         {
@@ -144,13 +147,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Edit",
                             Address = "/Role/Edit",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3619),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5026),
                             Icon = "",
                             Menu = 0,
                             Name = "Rol Düzenleme",
                             ParentId = 2,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3620)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5027)
                         },
                         new
                         {
@@ -158,13 +161,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Delete",
                             Address = "/Role/Delete",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3622),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5028),
                             Icon = "",
                             Menu = 0,
                             Name = "Rol Silme",
                             ParentId = 2,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3623)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5029)
                         },
                         new
                         {
@@ -172,13 +175,13 @@ namespace DataAccessLayer.Migrations
                             Action = "GetById",
                             Address = "/Role/GetById",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3625),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5030),
                             Icon = "",
                             Menu = 0,
                             Name = "Id Bazlı Rol Getirme",
                             ParentId = 2,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3625)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5031)
                         },
                         new
                         {
@@ -186,13 +189,13 @@ namespace DataAccessLayer.Migrations
                             Action = "/Role/Index",
                             Address = "/Role/Index",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3626),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5032),
                             Icon = "",
                             Menu = 1,
                             Name = "Rol Listesi",
                             ParentId = 2,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3627)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5033)
                         },
                         new
                         {
@@ -200,13 +203,13 @@ namespace DataAccessLayer.Migrations
                             Action = "GetList",
                             Address = "/Role/GetList",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3629),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5034),
                             Icon = "",
                             Menu = 0,
                             Name = "Rol Listesi",
                             ParentId = 2,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3629)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5035)
                         },
                         new
                         {
@@ -214,13 +217,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Authentication",
                             Address = "/Role/Authentication",
                             Controller = "Role",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3630),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5036),
                             Icon = "",
                             Menu = 0,
                             Name = "Rol Yetkilendirme",
                             ParentId = 2,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3631)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5037)
                         },
                         new
                         {
@@ -228,13 +231,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Index",
                             Address = "/Module/Index",
                             Controller = "Module",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3634),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5038),
                             Icon = "fas fa-align-justify",
                             Menu = 1,
                             Name = "Modül Yönetimi",
                             ParentId = 0,
                             Type = "Category",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3634)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5039)
                         },
                         new
                         {
@@ -242,13 +245,13 @@ namespace DataAccessLayer.Migrations
                             Action = "/Module/Index",
                             Address = "/Module/Index",
                             Controller = "Module",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3636),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5040),
                             Icon = "",
                             Menu = 1,
                             Name = "Modül Listesi",
                             ParentId = 10,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3636)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5041)
                         },
                         new
                         {
@@ -256,13 +259,13 @@ namespace DataAccessLayer.Migrations
                             Action = "GetList",
                             Address = "/Module/GetList",
                             Controller = "Module",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3638),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5043),
                             Icon = "",
                             Menu = 0,
                             Name = "Modül Listesi",
                             ParentId = 10,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3638)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5044)
                         },
                         new
                         {
@@ -270,13 +273,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Delete",
                             Address = "/Module/Delete",
                             Controller = "Module",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3640),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5045),
                             Icon = "",
                             Menu = 0,
                             Name = "Modül Silme",
                             ParentId = 10,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3640)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5046)
                         },
                         new
                         {
@@ -284,13 +287,13 @@ namespace DataAccessLayer.Migrations
                             Action = "GetById",
                             Address = "/Module/GetById",
                             Controller = "Module",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3641),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5047),
                             Icon = "",
                             Menu = 10,
                             Name = "Id Bazlı Rol Getirmea",
                             ParentId = 3,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3642)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5047)
                         },
                         new
                         {
@@ -298,13 +301,13 @@ namespace DataAccessLayer.Migrations
                             Action = "/Module/Create",
                             Address = "/Module/Create",
                             Controller = "Module",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3644),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5049),
                             Icon = "",
                             Menu = 1,
                             Name = "Modül Ekle",
                             ParentId = 10,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3644)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5050)
                         },
                         new
                         {
@@ -312,13 +315,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Index",
                             Address = "/Mail/Index",
                             Controller = "Mail",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3646),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5051),
                             Icon = "icon-mail5 mr-3",
                             Menu = 1,
                             Name = "E-Posta Yönetimi",
                             ParentId = 16,
                             Type = "Category",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3648)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5052)
                         },
                         new
                         {
@@ -326,13 +329,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Index",
                             Address = "/Mail/Index",
                             Controller = "Mail",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3650),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5053),
                             Icon = "",
                             Menu = 1,
                             Name = "E-Posta Listesi",
                             ParentId = 16,
                             Type = "Page",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3650)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5054)
                         },
                         new
                         {
@@ -340,13 +343,13 @@ namespace DataAccessLayer.Migrations
                             Action = "GetList",
                             Address = "/Mail/GetList",
                             Controller = "Mail",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3651),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5055),
                             Icon = "",
                             Menu = 0,
                             Name = "E-Posta Listesi",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3652)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5057)
                         },
                         new
                         {
@@ -354,13 +357,13 @@ namespace DataAccessLayer.Migrations
                             Action = "/kullanici_islemleri",
                             Address = "/User/KullaniciIslemleri",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3653),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5059),
                             Icon = "",
                             Menu = 0,
                             Name = "Kullanıcı İşlemleri",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3654)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5059)
                         },
                         new
                         {
@@ -368,13 +371,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Api",
                             Address = "Api",
                             Controller = "Api",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3740),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5061),
                             Icon = "",
                             Menu = 0,
                             Name = "Api Modules",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3741)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5062)
                         },
                         new
                         {
@@ -382,13 +385,13 @@ namespace DataAccessLayer.Migrations
                             Action = "/kullanici_detay",
                             Address = "/User/Detail",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3742),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5063),
                             Icon = "",
                             Menu = 0,
                             Name = "Kullanıcı Detay",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3743)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5064)
                         },
                         new
                         {
@@ -396,13 +399,13 @@ namespace DataAccessLayer.Migrations
                             Action = "Detail",
                             Address = "/User/Detail",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3744),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5065),
                             Icon = "",
                             Menu = 0,
                             Name = "User Detail",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3745)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5066)
                         },
                         new
                         {
@@ -410,13 +413,13 @@ namespace DataAccessLayer.Migrations
                             Action = "GetUsers",
                             Address = "/User/GetUsers",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3747),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5067),
                             Icon = "",
                             Menu = 0,
                             Name = "User GetUsers",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3747)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5068)
                         },
                         new
                         {
@@ -424,13 +427,13 @@ namespace DataAccessLayer.Migrations
                             Action = "GetUserById",
                             Address = "/User/GetUserById",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3749),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5069),
                             Icon = "",
                             Menu = 0,
                             Name = "User GetById",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3751)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5070)
                         },
                         new
                         {
@@ -438,13 +441,13 @@ namespace DataAccessLayer.Migrations
                             Action = "CreateUser",
                             Address = "/User/CreateUser",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3752),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5071),
                             Icon = "",
                             Menu = 0,
                             Name = "User CreateUser",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3752)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5072)
                         },
                         new
                         {
@@ -452,13 +455,13 @@ namespace DataAccessLayer.Migrations
                             Action = "UpdateUser",
                             Address = "/User/UpdateUser",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3753),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5073),
                             Icon = "",
                             Menu = 0,
                             Name = "User UpdateUser",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3754)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5074)
                         },
                         new
                         {
@@ -466,13 +469,13 @@ namespace DataAccessLayer.Migrations
                             Action = "DeleteUser",
                             Address = "/User/DeleteUser",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3755),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5075),
                             Icon = "",
                             Menu = 0,
                             Name = "User DeleteUser",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3756)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5076)
                         },
                         new
                         {
@@ -480,13 +483,13 @@ namespace DataAccessLayer.Migrations
                             Action = "ResetPassword",
                             Address = "/User/ResetPassword",
                             Controller = "User",
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3757),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5077),
                             Icon = "",
                             Menu = 0,
                             Name = "User ResetPassword",
                             ParentId = 16,
                             Type = "Feature",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3758)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5078)
                         });
                 });
 
@@ -527,253 +530,253 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3788),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5110),
                             ModuleId = 1,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3789),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5111),
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3790),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5112),
                             ModuleId = 2,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3791),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5113),
                             UserId = 1
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3792),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5114),
                             ModuleId = 3,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3792),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5114),
                             UserId = 1
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3794),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5116),
                             ModuleId = 4,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3794),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5116),
                             UserId = 1
                         },
                         new
                         {
                             Id = 5,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3795),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5117),
                             ModuleId = 5,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3796),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5118),
                             UserId = 1
                         },
                         new
                         {
                             Id = 6,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3797),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5119),
                             ModuleId = 6,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3797),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5120),
                             UserId = 1
                         },
                         new
                         {
                             Id = 7,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3798),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5121),
                             ModuleId = 7,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3798),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5121),
                             UserId = 1
                         },
                         new
                         {
                             Id = 8,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3799),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5122),
                             ModuleId = 8,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3800),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5123),
                             UserId = 1
                         },
                         new
                         {
                             Id = 9,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3801),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5124),
                             ModuleId = 9,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3801),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5125),
                             UserId = 1
                         },
                         new
                         {
                             Id = 10,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3802),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5126),
                             ModuleId = 10,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3803),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5126),
                             UserId = 1
                         },
                         new
                         {
                             Id = 11,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3803),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5127),
                             ModuleId = 11,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3804),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5128),
                             UserId = 1
                         },
                         new
                         {
                             Id = 12,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3805),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5130),
                             ModuleId = 12,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3805),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5130),
                             UserId = 1
                         },
                         new
                         {
                             Id = 13,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3806),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5131),
                             ModuleId = 13,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3807),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5132),
                             UserId = 1
                         },
                         new
                         {
                             Id = 14,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3808),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5133),
                             ModuleId = 14,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3808),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5134),
                             UserId = 1
                         },
                         new
                         {
                             Id = 15,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3809),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5135),
                             ModuleId = 15,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3810),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5135),
                             UserId = 1
                         },
                         new
                         {
                             Id = 16,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3810),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5136),
                             ModuleId = 16,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3811),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5137),
                             UserId = 1
                         },
                         new
                         {
                             Id = 17,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3813),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5138),
                             ModuleId = 17,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3813),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5138),
                             UserId = 1
                         },
                         new
                         {
                             Id = 18,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3814),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5139),
                             ModuleId = 18,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3815),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5140),
                             UserId = 1
                         },
                         new
                         {
                             Id = 19,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3815),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5141),
                             ModuleId = 19,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3816),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5142),
                             UserId = 1
                         },
                         new
                         {
                             Id = 20,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3817),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5143),
                             ModuleId = 20,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3817),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5143),
                             UserId = 1
                         },
                         new
                         {
                             Id = 21,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3818),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5144),
                             ModuleId = 21,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3819),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5145),
                             UserId = 1
                         },
                         new
                         {
                             Id = 22,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3819),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5146),
                             ModuleId = 22,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3820),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5146),
                             UserId = 1
                         },
                         new
                         {
                             Id = 23,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3821),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5147),
                             ModuleId = 23,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3821),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5148),
                             UserId = 1
                         },
                         new
                         {
                             Id = 24,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3822),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5221),
                             ModuleId = 24,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3823),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5222),
                             UserId = 1
                         },
                         new
                         {
                             Id = 25,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3824),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5223),
                             ModuleId = 25,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3824),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5224),
                             UserId = 1
                         },
                         new
                         {
                             Id = 26,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3825),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5225),
                             ModuleId = 26,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3826),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5225),
                             UserId = 1
                         },
                         new
                         {
                             Id = 27,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3826),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5227),
                             ModuleId = 27,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3827),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5227),
                             UserId = 1
                         },
                         new
                         {
                             Id = 28,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3828),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5228),
                             ModuleId = 28,
                             RolId = 1,
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(3828),
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(5229),
                             UserId = 1
                         });
                 });
@@ -847,23 +850,23 @@ namespace DataAccessLayer.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(2495),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(3751),
                             Name = "Süper Admin",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(2507)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(3766)
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(2509),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(3768),
                             Name = "Kullanıcı",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(2509)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(3769)
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(2511),
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(3771),
                             Name = "Demo",
-                            UpdatedAt = new DateTime(2026, 10, 15, 12, 25, 10, 478, DateTimeKind.Local).AddTicks(2511)
+                            UpdatedAt = new DateTime(2026, 11, 27, 10, 57, 35, 427, DateTimeKind.Local).AddTicks(3771)
                         });
                 });
 
@@ -933,6 +936,9 @@ namespace DataAccessLayer.Migrations
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
                     b.Property<int?>("Puan")
                         .HasColumnType("integer");
 
@@ -980,6 +986,9 @@ namespace DataAccessLayer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(false);
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("KvkkApproved")
                         .ValueGeneratedOnAdd()
@@ -1038,10 +1047,11 @@ namespace DataAccessLayer.Migrations
                             Id = 1,
                             CozumlemeTamamlandiMi = false,
                             IlkGiris = false,
+                            IsActive = true,
                             KvkkApproved = false,
                             OnamApproved = false,
-                            PasswordHash = new byte[] { 77, 201, 60, 10, 174, 150, 200, 77, 17, 46, 222, 150, 85, 4, 85, 115, 183, 66, 97, 9, 100, 195, 16, 100, 35, 67, 234, 210, 122, 197, 170, 149, 124, 82, 83, 102, 166, 240, 179, 99, 124, 20, 147, 212, 157, 33, 68, 246, 88, 108, 154, 225, 239, 142, 51, 74, 140, 229, 244, 181, 103, 30, 24, 199 },
-                            PasswordSalt = new byte[] { 75, 53, 157, 110, 175, 252, 104, 95, 228, 211, 67, 214, 137, 77, 188, 158, 88, 206, 204, 146, 29, 223, 57, 108, 227, 200, 88, 0, 63, 241, 253, 185, 166, 71, 78, 176, 69, 15, 97, 192, 87, 191, 252, 66, 35, 42, 151, 109, 145, 34, 211, 94, 179, 199, 7, 118, 66, 121, 35, 159, 134, 188, 130, 226, 110, 38, 172, 79, 29, 12, 208, 44, 78, 144, 121, 113, 76, 224, 191, 53, 193, 93, 196, 22, 163, 84, 158, 220, 215, 213, 150, 42, 31, 145, 227, 79, 133, 153, 240, 220, 229, 14, 250, 69, 135, 117, 53, 55, 183, 213, 210, 157, 134, 185, 172, 168, 118, 46, 217, 8, 90, 216, 18, 151, 221, 64, 242, 37 },
+                            PasswordHash = new byte[] { 49, 232, 56, 214, 142, 115, 222, 54, 195, 203, 192, 106, 90, 68, 125, 152, 249, 70, 67, 19, 109, 172, 181, 58, 58, 38, 159, 179, 176, 185, 127, 90, 75, 20, 80, 75, 216, 150, 85, 63, 109, 1, 140, 170, 243, 115, 87, 235, 249, 87, 89, 210, 192, 188, 97, 16, 189, 22, 169, 98, 101, 174, 155, 233 },
+                            PasswordSalt = new byte[] { 53, 151, 7, 77, 94, 117, 120, 168, 238, 87, 2, 37, 202, 162, 97, 185, 96, 97, 221, 57, 20, 205, 70, 69, 234, 151, 223, 254, 18, 49, 244, 65, 166, 105, 148, 63, 67, 224, 15, 44, 87, 229, 30, 111, 78, 182, 240, 120, 248, 158, 22, 23, 62, 56, 130, 230, 96, 97, 249, 77, 42, 184, 34, 174, 96, 109, 88, 24, 165, 155, 83, 152, 74, 128, 193, 253, 107, 186, 178, 19, 16, 146, 196, 233, 117, 244, 138, 167, 194, 193, 156, 103, 196, 171, 198, 236, 115, 13, 212, 45, 219, 183, 148, 73, 42, 242, 70, 22, 125, 110, 196, 255, 100, 229, 143, 76, 140, 226, 75, 178, 10, 210, 101, 219, 249, 213, 106, 153 },
                             Phone = "00000000000",
                             RoleId = 1,
                             SimulasyonTamamlandiMi = false

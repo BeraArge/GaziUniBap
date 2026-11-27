@@ -203,7 +203,7 @@ namespace BusinessLogicLayer.Concretes
         {
             var query = _userRepository.Query()
                 .Include(x => x.Role)
-                .Where(x => x.RoleId != 1);
+                .Where(x => x.RoleId != 1 && x.IsActive == true);
 
             if (!string.IsNullOrWhiteSpace(request.Search))
             {
@@ -255,7 +255,7 @@ namespace BusinessLogicLayer.Concretes
             var pagedData = dtoQuery.ToPaginate(
                 index: request.Page,
                 size: request.Size,
-                from:0
+                from: 0
             );
 
             return new Result<IPaginate<UserListDto>>(true, pagedData);
@@ -287,10 +287,10 @@ namespace BusinessLogicLayer.Concretes
             if (!IsValidPhone(phone))
                 return new Result<UserCreateDto>(false, "Telefon numarası 0 ile başlayan 11 haneli olmalıdır.");
 
-            var existingUser = await _userRepository.GetAsync(x => x.Phone == phone);
+            var existingUser = await _userRepository.GetAsync(x => x.Phone == phone || x.OgrenciNo == dto.OgrenciNo);
 
             if (existingUser != null)
-                return new Result<UserCreateDto>(false, "Bu telefon numarası ile kayıtlı kullanıcı zaten var.");
+                return new Result<UserCreateDto>(false, "Bu telefon numarası veya öğrenci numarası ile kayıtlı kullanıcı zaten var.");
 
             if (dto.Password != dto.PasswordRepeat)
                 return new Result<UserCreateDto>(false, "Şifre ve şifre tekrarı uyuşmalıdır.");
@@ -320,13 +320,12 @@ namespace BusinessLogicLayer.Concretes
                 KvkkApproved = false,
                 OnamApproved = false,
                 IlkGiris = false,
-
+                IsActive = true,
                 DeviceToken = null,
 
                 PasswordHash = hash,
                 PasswordSalt = salt
             };
-
             await _userRepository.AddAsync(user);
 
             return new Result<UserCreateDto>(
@@ -385,7 +384,66 @@ namespace BusinessLogicLayer.Concretes
                 && phone.Length == 11
                 && phone.StartsWith("0");
         }
+        public async Task<Result<UserModel>> DeleteProfileAsync(DeleteProfileDTO model)
+        {
+            if (string.IsNullOrWhiteSpace(model.Password))
+                return new Result<UserModel>(false, "Şifre boş olamaz.");
 
+            var users = await _userRepository.GetAsListAsync(
+                predicate: a => a.Id == model.UserId,
+                include: a => a
+                    .Include(x => x.SoruUsers)
+                    .Include(x => x.CozumlemeSoruUsers),
+                enableTracking: true
+            );
+
+            var user = users.FirstOrDefault();
+
+            if (user == null)
+                return new Result<UserModel>(false, "Kullanıcı bulunamadı.");
+
+            if (!user.IsActive)
+                return new Result<UserModel>(false, "Hesabınız zaten kapatılmış.");
+
+            if (!HashingHelper.VerifyPasswordHash(
+                model.Password,
+                user.PasswordHash,
+                user.PasswordSalt))
+            {
+                return new Result<UserModel>(false, "Şifreniz hatalıdır.");
+            }
+
+            // Kullanıcı hesabını pasif yap
+            user.IsActive = false;
+
+            // Bildirim tokenini temizle
+            user.DeviceToken = null;
+
+            // Simülasyon cevaplarını pasif yap
+            if (user.SoruUsers != null)
+            {
+                foreach (var soruUser in user.SoruUsers)
+                {
+                    soruUser.IsActive = false;
+                }
+            }
+
+            // Çözümleme cevaplarını pasif yap
+            if (user.CozumlemeSoruUsers != null)
+            {
+                foreach (var cozumlemeSoruUser in user.CozumlemeSoruUsers)
+                {
+                    cozumlemeSoruUser.IsActive = false;
+                }
+            }
+
+            await _userRepository.UpdateAsync(user);
+
+            return new Result<UserModel>(
+                true,
+                "Hesabınız başarıyla kapatıldı."
+            );
+        }
         public async Task<Result<UserModel>> DeleteAsync(int id)
         {
             var user = await _userRepository.GetAsync(a => a.Id == id);

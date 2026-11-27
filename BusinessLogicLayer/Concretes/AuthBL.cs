@@ -98,7 +98,7 @@ namespace BusinessLogicLayer.Concretes
 
                 string auth_id = user.Phone + "." + user.Id;
 
-                var claims = new { FullName = user.Phone , UserName = user.Phone, RoleName = roleResult.Data.Name, AuthID = auth_id };
+                var claims = new { FullName = user.Phone, UserName = user.Phone, RoleName = roleResult.Data.Name, AuthID = auth_id };
 
                 var token = _tokenHelper.CreateToken(claims);
                 if (string.IsNullOrEmpty(token.Token))
@@ -136,7 +136,11 @@ namespace BusinessLogicLayer.Concretes
         {
             Result<UserModel> result;
             UserModel userModel;
-            User user = await _userRepository.GetAsync(u => u.OgrenciNo == userLoginDTO.OgrenciNo);
+            User user = await _userRepository.GetAsync(u => u.OgrenciNo == userLoginDTO.OgrenciNo );
+            if (user.IsActive==false)
+            {
+                return new Result<UserModel>(false, "Bu Öğrenci Numarasına Bağlı Hesap Silinmiştir.");
+            }
             if (user != null)
             {
                 if (!HashingHelper.VerifyPasswordHash(userLoginDTO.Password, user.PasswordHash, user.PasswordSalt))
@@ -162,7 +166,7 @@ namespace BusinessLogicLayer.Concretes
 
                 string auth_id = user.Phone + "." + user.Id;
 
-                var claims = new { FullName = user.Phone , UserName = user.Phone, RoleName = roleResult.Data.Name, AuthID = auth_id };
+                var claims = new { FullName = user.Phone, UserName = user.Phone, RoleName = roleResult.Data.Name, AuthID = auth_id };
 
                 var token = _tokenHelper.CreateToken(claims);
                 if (string.IsNullOrEmpty(token.Token))

@@ -15,5 +15,6 @@ namespace Entity
         [Column(TypeName = "jsonb")]
         public List<Dictionary<string,string>> SoruCevap { get; set; }
         public User? User { get; set; }
+        public bool IsActive { get; set; } = true;
     }
 }

@@ -118,5 +118,9 @@ namespace UI.Controllers
             }
             return false;
         }
+        public IActionResult GizlilikPolitikasi()
+        {
+            return View();
+        }
     }
 }

@@ -79,7 +79,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-//app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
@@ -139,6 +139,11 @@ app.MapControllerRoute(
     pattern: "/soru_user_takip",
     defaults: new { controller = "SoruUser", action = "Index" }
 );
+app.MapControllerRoute(
+    name: "GizlilikPolitikasi",
+    pattern: "/gizlilikpolitika",
+    defaults: new { controller = "Auth", action = "GizlilikPolitikasi" }
+);
 #endregion
 app.UseEndpoints(endpoints =>
 {
@@ -146,11 +151,5 @@ app.UseEndpoints(endpoints =>
 });
 app.UseDeveloperExceptionPage();
 
-
-//RecurringJob.AddOrUpdate<NotificationJob>(
-//    "general-reminder",
-//    job => job.SendGeneralReminder(),
-//    "0 20 * * *"
-//);
 
 app.Run();

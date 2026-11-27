@@ -15,6 +15,7 @@ namespace Entity
         public int? Puan { get; set; }
         public int? CevaplamaSuresiSaniye { get; set; }
         public int? AciklamaOkumaSuresiSaniye { get; set; }
+        public bool IsActive { get; set; } = true;
         public Soru? Soru { get; set; }
         public User? User { get; set; }
     }

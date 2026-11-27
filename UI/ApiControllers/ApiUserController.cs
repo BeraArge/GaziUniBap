@@ -24,6 +24,15 @@ namespace UI.ApiControllers
             var result = await _userBL.UpdateProfileAsync(dto);
             return Ok(result);
         }
+
+        [HttpPost("delete-profile")]
+        [AuthorizeFilter]
+        public async Task<IActionResult> DeleteProfile([FromBody] DeleteProfileDTO model)
+        {
+            var result = await _userBL.DeleteProfileAsync(model);
+            return Ok(result);
+        }
+
         [HttpPost("Add")]
         public async Task<IActionResult> Add(UserCreateDto dto)
         {

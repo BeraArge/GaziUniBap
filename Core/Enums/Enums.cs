@@ -8,7 +8,7 @@ namespace Core.Enums
 {
     public enum SimulationPartBreak
     {
-        FirstPartQuestionCount = 7
+        FirstPartQuestionCount = 12
     }
 
 }

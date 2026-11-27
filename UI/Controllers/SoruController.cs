@@ -57,6 +57,8 @@ namespace UI.Controllers
             return Ok(res);
         }
         [HttpPost, ValidateAntiForgeryToken]
+        [RequestSizeLimit(209715200)]
+        [RequestFormLimits(MultipartBodyLengthLimit = 209715200)]
         [AuthorizeFilter]
         public async Task<IActionResult> UpdateSoru([FromForm] SoruDTO Soru)
         {

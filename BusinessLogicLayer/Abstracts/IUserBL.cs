@@ -23,7 +23,7 @@ namespace BusinessLogicLayer.Abstracts
         Task<Result<UserModel>> DeleteAsync(int id);
         Task<Result<UserPasswordResetDto>> ResetPasswordAsync(UserPasswordResetDto dto);
         Task<Result<IPaginate<UserListDto>>> GetAllAsync(UserListRequestDto request);
-
+        Task<Result<UserModel>> DeleteProfileAsync(DeleteProfileDTO model);
         Task<Result<bool>> UpdateCozumlemeDurum(int userId);
 
 

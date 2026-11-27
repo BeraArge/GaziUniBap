@@ -16,6 +16,7 @@ namespace DataTransferObject.User.KullaniciIslemleri
         public string Phone { get; set; }
         public string Password { get; set; }
         public string PasswordRepeat { get; set; }
+        public bool? IsActive { get; set; } = true;
         public int RoleId { get; set; }
     }
 

@@ -25,6 +25,7 @@ namespace Entity
         public bool SimulasyonTamamlandiMi { get; set; } = false;
         public bool CozumlemeTamamlandiMi { get; set; } = false;
         public int? ToplamPuan { get; set; }
+        public bool IsActive { get; set; } = true;
         public Role Role { get; set; }
         public HashSet<ModuleRoles> ModuleRoles { get; set; }
         public HashSet<SoruUser> SoruUsers { get; set; }
