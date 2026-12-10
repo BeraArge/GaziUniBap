@@ -18,7 +18,7 @@ namespace DataTransferObject.SoruUser.Excel
         public string DogruCevap { get; set; }
         public string Durum { get; set; }
 
-        public int Puan { get; set; }
+        public decimal Puan { get; set; }
         public int CevaplamaSuresiSn { get; set; }
         public int AciklamaOkumaSuresiSn { get; set; }
 

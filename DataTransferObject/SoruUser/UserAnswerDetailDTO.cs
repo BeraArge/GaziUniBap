@@ -12,7 +12,7 @@ namespace DataTransferObject.SoruUser
         public string SoruMetni { get; set; }
         public string VerilenCevap { get; set; }
         public string DogruCevap { get; set; }
-        public int? Puan { get; set; }
+        public decimal? Puan { get; set; }
         public int? CevaplamaSuresiSaniye { get; set; }
         public int? AciklamaOkumaSuresiSaniye { get; set; }
     }

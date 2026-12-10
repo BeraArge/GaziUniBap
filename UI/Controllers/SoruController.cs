@@ -31,8 +31,8 @@ namespace UI.Controllers
         }
 
         [HttpPost]
-        [RequestSizeLimit(209715200)]
-        [RequestFormLimits(MultipartBodyLengthLimit = 209715200)]
+        [RequestSizeLimit(524288000)]
+        [RequestFormLimits(MultipartBodyLengthLimit = 524288000)]
         [AuthorizeFilter]
         public async Task<IActionResult> AddSoru([FromForm] SoruDTO Soru)
         {
@@ -57,8 +57,8 @@ namespace UI.Controllers
             return Ok(res);
         }
         [HttpPost, ValidateAntiForgeryToken]
-        [RequestSizeLimit(209715200)]
-        [RequestFormLimits(MultipartBodyLengthLimit = 209715200)]
+        [RequestSizeLimit(524288000)]
+        [RequestFormLimits(MultipartBodyLengthLimit = 524288000)]
         [AuthorizeFilter]
         public async Task<IActionResult> UpdateSoru([FromForm] SoruDTO Soru)
         {

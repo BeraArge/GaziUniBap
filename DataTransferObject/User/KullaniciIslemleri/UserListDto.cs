@@ -23,7 +23,7 @@ namespace DataTransferObject.User.KullaniciIslemleri
         public bool SimulasyonTamamlandiMi { get; set; }
         public bool CozumlemeTamamlandiMi { get; set; }
 
-        public int? ToplamPuan { get; set; }
+        public decimal? ToplamPuan { get; set; }
 
     }
 

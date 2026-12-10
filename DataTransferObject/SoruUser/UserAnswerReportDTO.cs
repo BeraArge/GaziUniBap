@@ -17,7 +17,7 @@ namespace DataTransferObject.SoruUser
         public int WrongCount { get; set; }
         public string? Phone { get; set; }
         public string? OgrenciNo { get; set; }
-        public int TotalScore { get; set; }
+        public decimal TotalScore { get; set; }
         public int SummaryTotalUsers { get; set; }
         public int SummaryTotalAnswers { get; set; }
         public double SummaryAverageScore { get; set; }

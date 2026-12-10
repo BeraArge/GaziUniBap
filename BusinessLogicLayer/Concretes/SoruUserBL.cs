@@ -65,8 +65,8 @@ namespace BusinessLogicLayer.Concretes
                 .Select(x => x.Id)
                 .ToHashSet();
 
-            var totalQuestionCount = _soruRepository.GetAsList(x => true).Count;
-
+            var totalQuestionCount = siraliSorular.Count(x => !string.IsNullOrWhiteSpace(x.SoruMetni));
+            var soruPuani = CalculateQuestionScore(totalQuestionCount);
             var existingAnsweredQuestionIds = _soruUserRepository
                 .GetAsList(x => x.UserId == model.UserId)
                 .Select(x => x.SoruId)
@@ -113,7 +113,13 @@ namespace BusinessLogicLayer.Concretes
 
                 if (soru == null)
                     return new Result<List<SoruUserDTO>>(false, $"Soru bulunamadı. SoruId: {cevap.SoruId}");
-
+                if (string.IsNullOrWhiteSpace(soru.SoruMetni))
+                {
+                    return new Result<List<SoruUserDTO>>(
+                        false,
+                        "Sadece video içeren kayıtlar puanlanamaz."
+                    );
+                }
                 var verilenCevap = cevap.VerilenCevap.Trim();
 
                 var dogruCevap = soru.DogruCevap != null &&
@@ -128,14 +134,14 @@ namespace BusinessLogicLayer.Concretes
 
                 // Açık uçlu sorularda boş cevap kontrolü yukarıda yapıldığı için
                 // gönderilen her geçerli cevap 10 puan alır.
-                var puan = acikUcluMu
-                    ? 10
-                    : string.Equals(
-                        verilenCevap,
-                        dogruCevap,
-                        StringComparison.OrdinalIgnoreCase)
-                        ? 10
-                        : 0;
+                decimal puan = acikUcluMu
+    ? soruPuani
+    : string.Equals(
+        verilenCevap,
+        dogruCevap,
+        StringComparison.OrdinalIgnoreCase)
+        ? soruPuani
+        : 0m;
                 _soruUserRepository.ClearTracking();
                 var eskiCevap = _soruUserRepository.Get(x =>
                     x.SoruId == cevap.SoruId &&
@@ -173,85 +179,48 @@ namespace BusinessLogicLayer.Concretes
                     savedList.Add(_mapper.Map<SoruUserDTO>(entity));
                 }
             }
+            var guncelSoruIds = siraliSorular
+    .Where(x => !string.IsNullOrWhiteSpace(x.SoruMetni))
+    .Select(x => x.Id)
+    .ToHashSet();
 
+            var kullaniciCevaplari = _soruUserRepository
+                .GetAsList(x => x.UserId == model.UserId && x.IsActive)
+                .Where(x => guncelSoruIds.Contains(x.SoruId))
+                .GroupBy(x => x.SoruId)
+                .Select(x => x.OrderByDescending(y => y.Id).First())
+                .ToList();
+
+            var dogruCevapSayisi = kullaniciCevaplari
+     .Count(x => x.Puan > 0);
+
+            var toplamPuan = CalculateScore(
+                dogruCevapSayisi,
+                totalQuestionCount
+            );
+
+            var user = _userRepository.Get(
+                x => x.Id == model.UserId && x.IsActive
+            );
+
+            if (user != null)
+            {
+                user.ToplamPuan = toplamPuan;
+                user.UpdatedAt = DateTime.Now;
+
+                _userRepository.Update(user);
+            }
 
             return new Result<List<SoruUserDTO>>(
                 true,
                 savedList,
                 "Cevaplar başarıyla kaydedildi."
             );
-        }
-        //public Result<List<UserAnswerReportDTO>> GetUserAnswerReports()
-        //{
-        //    var answers = _soruUserRepository.GetAsList(
-        //        x => true,
-        //        include: x => x
-        //            .Include(y => y.User)
-        //            .Include(y => y.Soru)
-        //    );
-
-        //    var cozumlemeAnswers = _cozumlemeSoruUserRepository.GetAsList(
-        //        x => true,
-        //        include: x => x.Include(y => y.User)
-        //    );
-
-        //    var reports = answers
-        //        .GroupBy(x => new
-        //        {
-        //            x.UserId,
-        //            UserName = x.User != null ? x.User.FullName : "-"
-        //        })
-        //        .Select(group => new UserAnswerReportDTO
-        //        {
-        //            UserId = group.Key.UserId,
-        //            UserName = group.Key.UserName,
-
-        //            TotalQuestion = group.Count(),
-        //            CorrectCount = group.Count(x => x.Puan == 10),
-        //            WrongCount = group.Count(x => x.Puan == 0),
-        //            TotalScore = group.Sum(x => x.Puan ?? 0),
-
-        //            SuccessRate = group.Count() == 0
-        //                ? 0
-        //                : Math.Round((double)group.Count(x => x.Puan == 10) / group.Count() * 100, 2),
-
-        //            Answers = group.Select(x => new UserAnswerDetailDTO
-        //            {
-        //                CevaplamaSuresiSaniye = x.CevaplamaSuresiSaniye,
-        //                AciklamaOkumaSuresiSaniye = x.AciklamaOkumaSuresiSaniye,
-        //                SoruId = x.SoruId,
-        //                SoruMetni = x.Soru != null ? x.Soru.SoruMetni : "-",
-        //                VerilenCevap = x.VerilenCevap,
-        //                DogruCevap = x.Soru != null &&
-        //                             x.Soru.DogruCevap != null &&
-        //                             x.Soru.DogruCevap.ContainsKey("key")
-        //                    ? x.Soru.DogruCevap["key"]
-        //                    : "-",
-        //                Puan = x.Puan
-        //            }).ToList(),
-
-        //            CozumlemeSorular = cozumlemeAnswers
-        //                .Where(c => c.UserId == group.Key.UserId)
-        //                .Select(c => _mapper.Map<CozumlemeSoruUserDTO>(c))
-        //                .ToList()
-        //        })
-        //        .OrderByDescending(x => x.TotalScore)
-        //        .ToList();
-
-        //    return new Result<List<UserAnswerReportDTO>>(
-        //        true,
-        //        reports,
-        //        "Kullanıcı cevap raporları listelendi."
-        //    );
-        //}
+        } 
         public Result<IPaginate<UserAnswerReportDTO>> GetUserAnswerReports(UserAnswerReportRequestDTO request)
         {
-            var answers = _soruUserRepository.GetAsList(
-                x => true,
-                include: x => x
-                    .Include(y => y.User)
-                    .Include(y => y.Soru)
-            );
+            var totalQuestionCount = GetTotalQuestionCount();
+            var answers = GetScoringAnswers();
 
             var cozumlemeAnswers = _cozumlemeSoruUserRepository.GetAsList(
                 x => true,
@@ -274,13 +243,16 @@ namespace BusinessLogicLayer.Concretes
                     Phone = group.Key.Phone,
                     OgrenciNo = group.Key.OgrenciNo,
                     TotalQuestion = group.Count(),
-                    CorrectCount = group.Count(x => x.Puan == 10),
+                    CorrectCount = group.Count(x => x.Puan > 0),
                     WrongCount = group.Count(x => x.Puan == 0),
-                    TotalScore = group.Sum(x => x.Puan ?? 0),
+                    TotalScore = CalculateScore(
+    group.Count(x => x.Puan > 0),
+    totalQuestionCount
+),
 
                     SuccessRate = group.Count() == 0
                         ? 0
-                        : Math.Round((double)group.Count(x => x.Puan == 10) / group.Count() * 100, 2),
+                        : Math.Round((double)group.Count(x => x.Puan > 0) / group.Count() * 100, 2),
 
                     Answers = group.Select(x => new UserAnswerDetailDTO
                     {
@@ -292,7 +264,7 @@ namespace BusinessLogicLayer.Concretes
                                      x.Soru.DogruCevap.ContainsKey("key")
                             ? x.Soru.DogruCevap["key"]
                             : "-",
-                        Puan = x.Puan,
+                        Puan = x.Puan > 0 ? CalculateQuestionScore(totalQuestionCount) : 0m,
                         CevaplamaSuresiSaniye = x.CevaplamaSuresiSaniye,
                         AciklamaOkumaSuresiSaniye = x.AciklamaOkumaSuresiSaniye
                     }).ToList(),
@@ -319,10 +291,8 @@ namespace BusinessLogicLayer.Concretes
 
             var summaryTotalUsers = reportList.Count;
             var summaryTotalAnswers = reportList.Sum(x => x.TotalQuestion);
-            var summaryTotalScore = reportList.Sum(x => x.TotalScore); 
-            var summaryAverageScore = summaryTotalAnswers == 0
-    ? 0
-    : Math.Round((double)summaryTotalScore / summaryTotalAnswers, 2);
+            var summaryTotalScore = reportList.Sum(x => x.TotalScore);
+            var summaryAverageScore = summaryTotalUsers == 0 ? 0 : Math.Round( (double)summaryTotalScore / summaryTotalUsers, 2 );
             var summaryAverageSuccess = reportList.Count == 0
                 ? 0
                 : Math.Round(reportList.Average(x => x.SuccessRate), 2);
@@ -351,23 +321,24 @@ namespace BusinessLogicLayer.Concretes
         }
         public Result<UserAnswerExcelExportDTO> GetUserAnswerExcelExportData()
         {
-            var answers = _soruUserRepository.GetAsList(
-                x => true,
-                include: x => x
-                    .Include(y => y.User)
-                    .Include(y => y.Soru)
-            );
+            var totalQuestionCount = GetTotalQuestionCount();
+            var answers = GetScoringAnswers();
 
             var totalUsers = answers.Select(x => x.UserId).Distinct().Count();
             var totalAnswers = answers.Count;
-            var correctCount = answers.Count(x => x.Puan == 10);
+            var correctCount = answers.Count(x => x.Puan > 0);
             var wrongCount = answers.Count(x => x.Puan == 0);
-            var totalScore = answers.Sum(x => x.Puan ?? 0);
+            var totalScore = answers
+    .GroupBy(x => x.UserId)
+    .Sum(g => CalculateScore(
+        g.Count(x => x.Puan > 0),
+        totalQuestionCount
+    ));
 
-            var averageScore = totalAnswers == 0
-                ? 0
-                : Math.Round((double)totalScore / totalAnswers, 2);
-
+             
+            var averageScore = totalUsers == 0
+    ? 0
+    : Math.Round((double)totalScore / totalUsers, 2);
             var successRate = totalAnswers == 0
                 ? 0
                 : Math.Round((double)correctCount / totalAnswers * 100, 2);
@@ -386,8 +357,8 @@ namespace BusinessLogicLayer.Concretes
         new() { Baslik = "Toplam Cevap", Deger = totalAnswers.ToString() },
         new() { Baslik = "Doğru Cevap", Deger = correctCount.ToString() },
         new() { Baslik = "Yanlış Cevap", Deger = wrongCount.ToString() },
-        new() { Baslik = "Toplam Puan", Deger = totalScore.ToString() },
-        new() { Baslik = "Ortalama Puan", Deger = averageScore.ToString() },
+        new() { Baslik = "Toplam Puan", Deger = totalScore.ToString( "F2", new System.Globalization.CultureInfo("tr-TR")) },
+        new() { Baslik = "Ortalama Puan", Deger = averageScore.ToString( "F2", new System.Globalization.CultureInfo("tr-TR")) },
         new() { Baslik = "Başarı Oranı (%)", Deger = successRate.ToString() },
         new() { Baslik = "Ortalama Cevaplama Süresi (sn)", Deger = avgAnswerTime.ToString() },
         new() { Baslik = "Ortalama Açıklama Okuma Süresi (sn)", Deger = avgExplanationTime.ToString() },
@@ -406,9 +377,9 @@ namespace BusinessLogicLayer.Concretes
                 .Select(g =>
                 {
                     var total = g.Count();
-                    var correct = g.Count(x => x.Puan == 10);
+                    var correct = g.Count(x => x.Puan > 0);
                     var wrong = g.Count(x => x.Puan == 0);
-                    var score = g.Sum(x => x.Puan ?? 0);
+                    var score = CalculateScore(correct, totalQuestionCount);
 
                     return new UserAnswerExcelUserReportModel
                     {
@@ -455,9 +426,8 @@ namespace BusinessLogicLayer.Concretes
                         SoruMetni = x.Soru?.SoruMetni ?? "-",
                         VerilenCevap = x.VerilenCevap ?? "-",
                         DogruCevap = dogruCevap,
-                        Durum = x.Puan == 10 ? "Doğru" : "Yanlış",
-
-                        Puan = x.Puan ?? 0,
+                        Durum = x.Puan > 0 ? "Doğru" : "Yanlış",
+                        Puan = x.Puan > 0 ? CalculateQuestionScore(totalQuestionCount)  : 0m,
                         CevaplamaSuresiSn = x.CevaplamaSuresiSaniye ?? 0,
                         AciklamaOkumaSuresiSn = x.AciklamaOkumaSuresiSaniye ?? 0,
 
@@ -532,14 +502,10 @@ namespace BusinessLogicLayer.Concretes
         }
         public Result<DashboardDTO> GetDashboardData()
         {
-            var users = _userRepository.GetAsList(x => true).ToList();
+            var totalQuestionCount = GetTotalQuestionCount();
+            var users = _userRepository.GetAsList(x => true && x.RoleId == 2 && x.IsActive == true).ToList();
 
-            var answers = _soruUserRepository.GetAsList(
-                x => true,
-                include: x => x
-                    .Include(y => y.User)
-                    .Include(y => y.Soru)
-            ).ToList();
+            var answers = GetScoringAnswers();
 
             var cozumlemeAnswers = _cozumlemeSoruUserRepository.GetAsList(
                 x => true,
@@ -552,10 +518,15 @@ namespace BusinessLogicLayer.Concretes
             var analysisCompleted = users.Count(x => x.CozumlemeTamamlandiMi);
 
             var totalAnswers = answers.Count;
-            var correctAnswers = answers.Count(x => x.Puan == 10);
+            var correctAnswers = answers.Count(x => x.Puan > 0);
             var wrongAnswers = answers.Count(x => x.Puan == 0);
 
-            var totalScore = answers.Sum(x => x.Puan ?? 0);
+            var totalScore = answers
+    .GroupBy(x => x.UserId)
+    .Sum(g => CalculateScore(
+        g.Count(x => x.Puan > 0),
+        totalQuestionCount
+    ));
 
             var dashboard = new DashboardDTO
             {
@@ -586,7 +557,7 @@ namespace BusinessLogicLayer.Concretes
                     : Math.Round((double)correctAnswers / totalAnswers * 100, 2)
             };
 
-            dashboard.TopUsers = answers
+            var allUserScores = answers
                 .GroupBy(x => new
                 {
                     x.UserId,
@@ -602,40 +573,49 @@ namespace BusinessLogicLayer.Concretes
                     Name = group.Key.Name,
                     Surname = group.Key.Surname,
                     OgrenciNo = group.Key.OgrenciNo,
-                    TotalScore = group.Sum(x => x.Puan ?? 0),
-                    CorrectCount = group.Count(x => x.Puan == 10),
+                    TotalScore = CalculateScore( group.Count(x => x.Puan > 0), totalQuestionCount ),
+                    CorrectCount = group.Count(x => x.Puan > 0),
                     WrongCount = group.Count(x => x.Puan == 0),
                     SuccessRate = group.Count() == 0
                         ? 0
-                        : Math.Round((double)group.Count(x => x.Puan == 10) / group.Count() * 100, 2)
+                        : Math.Round((double)group.Count(x => x.Puan > 0) / group.Count() * 100, 2)
                 })
                 .OrderByDescending(x => x.TotalScore)
+.ToList();
+
+            dashboard.TopUsers = allUserScores
                 .Take(10)
                 .ToList();
 
             dashboard.ScoreDistribution = new List<DashboardScoreDistributionDTO>
-    {
-        new DashboardScoreDistributionDTO
-        {
-            Label = "90+ Puan",
-            Count = dashboard.TopUsers.Count(x => x.TotalScore >= 90)
-        },
-        new DashboardScoreDistributionDTO
-        {
-            Label = "70 - 89 Puan",
-            Count = dashboard.TopUsers.Count(x => x.TotalScore >= 70 && x.TotalScore < 90)
-        },
-        new DashboardScoreDistributionDTO
-        {
-            Label = "50 - 69 Puan",
-            Count = dashboard.TopUsers.Count(x => x.TotalScore >= 50 && x.TotalScore < 70)
-        },
-        new DashboardScoreDistributionDTO
-        {
-            Label = "0 - 49 Puan",
-            Count = dashboard.TopUsers.Count(x => x.TotalScore < 50)
-        }
-    };
+            {
+                new DashboardScoreDistributionDTO
+                {
+                    Label = "90 - 100 Puan",
+                    Count = allUserScores.Count(
+                        x => x.TotalScore >= 90)
+                },
+                new DashboardScoreDistributionDTO
+                {
+                    Label = "70 - 89,99 Puan",
+                    Count = allUserScores.Count(
+                        x => x.TotalScore >= 70 &&
+                             x.TotalScore < 90)
+                },
+                new DashboardScoreDistributionDTO
+                {
+                    Label = "50 - 69,99 Puan",
+                    Count = allUserScores.Count(
+                        x => x.TotalScore >= 50 &&
+                             x.TotalScore < 70)
+                },
+                new DashboardScoreDistributionDTO
+                {
+                    Label = "0 - 49,99 Puan",
+                    Count = allUserScores.Count(
+                        x => x.TotalScore < 50)
+                }
+            };
 
             var answerActivities = answers
                 .OrderByDescending(x => x.CreatedAt)
@@ -647,7 +627,7 @@ namespace BusinessLogicLayer.Concretes
                     Name = x.User != null ? x.User.Name : "-",
                     Surname = x.User != null ? x.User.Surname : "-",
                     ActivityType = "Soru Cevabı",
-                    Description = $"Soruya {x.VerilenCevap} cevabı verildi. Puan: {x.Puan ?? 0}",
+                    Description = $"Soruya {x.VerilenCevap} cevabı verildi. Puan: " + (x.Puan > 0 ? CalculateQuestionScore(totalQuestionCount) : 0m) .ToString("F2", new System.Globalization.CultureInfo("tr-TR")),
                     Date = x.CreatedAt
                 });
 
@@ -707,6 +687,7 @@ namespace BusinessLogicLayer.Concretes
         }
         public Result<MobileCompetitionHomeDTO> GetMobileCompetitionHome(int userId)
         {
+            var totalQuestionCount = GetTotalQuestionCount();
             var user = _userRepository.Get(x => x.Id == userId);
 
             if (user == null)
@@ -721,12 +702,10 @@ namespace BusinessLogicLayer.Concretes
             }
 
             var users = _userRepository
-                .GetAsList(x => x.SimulasyonTamamlandiMi == true)
-                .ToList();
+    .GetAsList(x => x.SimulasyonTamamlandiMi && x.IsActive)
+    .ToList();
 
-            var answers = _soruUserRepository
-                .GetAsList(x => true)
-                .ToList();
+            var answers = GetScoringAnswers();
 
             var rankedUsers = users
                 .Select(u =>
@@ -737,9 +716,12 @@ namespace BusinessLogicLayer.Concretes
                     {
                         UserId = u.Id,
                         UserName = u.UserName,
-                        TotalScore = userAnswers.Sum(a => a.Puan ?? 0),
+                        TotalScore = CalculateScore(
+    userAnswers.Count(a => a.Puan > 0),
+    totalQuestionCount
+),
                         TotalAnswerCount = userAnswers.Count,
-                        CorrectCount = userAnswers.Count(a => a.Puan == 10),
+                        CorrectCount = userAnswers.Count(a => a.Puan > 0),
                         WrongCount = userAnswers.Count(a => a.Puan == 0)
                     };
                 })
@@ -808,6 +790,58 @@ namespace BusinessLogicLayer.Concretes
                 response,
                 "Kullanıcı yarışma ana sayfası getirildi."
             );
+        }
+        private List<SoruUser> GetScoringAnswers()
+        {
+            var soruIds = _soruRepository
+                .GetAsList(x => true)
+                .Where(x => !string.IsNullOrWhiteSpace(x.SoruMetni))
+                .Select(x => x.Id)
+                .ToHashSet();
+
+            return _soruUserRepository
+                .GetAsList(
+                    x => x.IsActive,
+                    include: x => x
+                        .Include(y => y.User)
+                        .Include(y => y.Soru)
+                )
+                .Where(x => soruIds.Contains(x.SoruId))
+                .Where(x => x.User != null && x.User.IsActive)
+                .GroupBy(x => new
+                {
+                    x.UserId,
+                    x.SoruId
+                })
+                .Select(g => g.OrderByDescending(x => x.Id).First())
+                .ToList();
+        }
+        private decimal CalculateScore( int correctCount, int totalQuestionCount)
+        {
+            if (totalQuestionCount <= 0)
+                return 0m;
+
+            return Math.Round(
+                (100m * correctCount) / totalQuestionCount,
+                2,
+                MidpointRounding.AwayFromZero
+            );
+        }
+        private decimal CalculateQuestionScore(int totalQuestionCount)
+        {
+            if (totalQuestionCount <= 0)
+                return 0m;
+
+            return Math.Round(
+                100m / totalQuestionCount,
+                2,
+                MidpointRounding.AwayFromZero
+            );
+        }
+        private int GetTotalQuestionCount()
+        {
+            return _soruRepository.GetAsList(x => true)
+                .Count(x => !string.IsNullOrWhiteSpace(x.SoruMetni));
         }
     }
 }

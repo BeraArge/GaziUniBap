@@ -16,7 +16,7 @@ namespace DataTransferObject.Home
         public int CorrectAnswerCount { get; set; }
         public int WrongAnswerCount { get; set; }
 
-        public int TotalScore { get; set; }
+        public decimal TotalScore { get; set; }
         public double AverageScore { get; set; }
 
         public double SimulationCompletedRate { get; set; }
@@ -34,7 +34,7 @@ namespace DataTransferObject.Home
         public string? Name { get; set; }
         public string? Surname { get; set; }
         public string? OgrenciNo { get; set; }
-        public int TotalScore { get; set; }
+        public decimal TotalScore { get; set; }
         public int CorrectCount { get; set; }
         public int WrongCount { get; set; }
         public double SuccessRate { get; set; }

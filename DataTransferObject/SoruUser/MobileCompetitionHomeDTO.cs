@@ -11,7 +11,7 @@ namespace DataTransferObject.SoruUser
         public int UserId { get; set; }
         public string? UserName { get; set; }
 
-        public int TotalScore { get; set; }
+        public decimal TotalScore { get; set; }
         public int Rank { get; set; }
         public int TotalParticipantCount { get; set; }
 
@@ -30,7 +30,7 @@ namespace DataTransferObject.SoruUser
     {
         public int UserId { get; set; }
         public string? UserName { get; set; }
-        public int TotalScore { get; set; }
+        public decimal TotalScore { get; set; }
         public int Sira { get; set; }
         public bool IsCurrentUser { get; set; }
     }

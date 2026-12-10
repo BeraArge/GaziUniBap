@@ -12,7 +12,7 @@ namespace Entity
         public int SoruId { get; set; }
         public int UserId { get; set; }
         public string VerilenCevap { get; set; }
-        public int? Puan { get; set; }
+        public decimal? Puan { get; set; }
         public int? CevaplamaSuresiSaniye { get; set; }
         public int? AciklamaOkumaSuresiSaniye { get; set; }
         public bool IsActive { get; set; } = true;

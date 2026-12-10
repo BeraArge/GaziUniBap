@@ -448,12 +448,44 @@ namespace BusinessLogicLayer.Concretes
         {
             var user = await _userRepository.GetAsync(a => a.Id == id);
 
+
             if (user == null)
                 return new Result<UserModel>(false, "Kullanıcı bulunamadı.");
 
-            await _userRepository.DeleteAsync(user);
+            if (!user.IsActive)
+                return new Result<UserModel>(false, "Hesap zaten kapatılmış.");
 
-            return new Result<UserModel>(true, "Kullanıcı silindi.");
+
+            // Kullanıcı hesabını pasif yap
+            user.IsActive = false;
+
+            // Bildirim tokenini temizle
+            user.DeviceToken = null;
+
+            // Simülasyon cevaplarını pasif yap
+            if (user.SoruUsers != null)
+            {
+                foreach (var soruUser in user.SoruUsers)
+                {
+                    soruUser.IsActive = false;
+                }
+            }
+
+            // Çözümleme cevaplarını pasif yap
+            if (user.CozumlemeSoruUsers != null)
+            {
+                foreach (var cozumlemeSoruUser in user.CozumlemeSoruUsers)
+                {
+                    cozumlemeSoruUser.IsActive = false;
+                }
+            }
+
+            await _userRepository.UpdateAsync(user);
+
+            return new Result<UserModel>(
+                true,
+                "Hesap Başarıyla Silindi."
+            );
         }
 
         public async Task<Result<UserPasswordResetDto>> ResetPasswordAsync(UserPasswordResetDto dto)
