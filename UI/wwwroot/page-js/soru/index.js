@@ -476,7 +476,7 @@
                             : (answer.explanation || "")
                     );
                 });
-                 
+
                 formData.append("DogruCevap[key]", this.form.dogruCevap.key);
                 formData.append("DogruCevap[explanation]", "");
             }
@@ -495,31 +495,125 @@
             const file = event.target.files[0];
             this.form.videoFile = file || null;
         },
+        showUploadProgress() {
+            Swal.fire({
+                title: "Dosya yükleniyor...",
+                html: `
+            <p>Lütfen işlem tamamlanana kadar bekleyiniz.</p>
 
+            <div style="font-size:30px;
+                        font-weight:bold;
+                        color:#087c8f;
+                        margin:15px 0;"
+                 id="uploadPercent">
+                %0
+            </div>
+
+            <div style="width:100%;
+                        height:22px;
+                        background:#e9ecef;
+                        border-radius:8px;
+                        overflow:hidden;">
+
+                <div id="uploadProgressBar"
+                     style="width:0%;
+                            height:100%;
+                            background:#087c8f;
+                            transition:width 0.3s;">
+                </div>
+
+            </div>
+
+            <div id="uploadSize"
+                 style="margin-top:12px;color:#666;">
+                Yükleme başlatılıyor...
+            </div>
+        `,
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false
+            });
+        },
+
+        updateUploadProgress(progressEvent) {
+
+            const loaded = progressEvent.loaded || 0;
+            const total = progressEvent.total || 0;
+
+            const percent = total > 0
+                ? Math.min(100, Math.round((loaded / total) * 100))
+                : 0;
+
+            const loadedMB = (loaded / 1024 / 1024).toFixed(2);
+            const totalMB = (total / 1024 / 1024).toFixed(2);
+
+            const percentElement =
+                document.getElementById("uploadPercent");
+
+            const progressBar =
+                document.getElementById("uploadProgressBar");
+
+            const sizeElement =
+                document.getElementById("uploadSize");
+
+            if (percentElement) {
+                percentElement.innerText = total > 0
+                    ? "%" + percent
+                    : "Aktarılıyor...";
+            }
+
+            if (progressBar) {
+                progressBar.style.width = percent + "%";
+            }
+
+            if (sizeElement) {
+                sizeElement.innerText = total > 0
+                    ? `${loadedMB} MB / ${totalMB} MB`
+                    : `${loadedMB} MB gönderildi`;
+            }
+
+            if (total > 0 && loaded >= total) {
+                if (sizeElement) {
+                    sizeElement.innerText =
+                        "Aktarım tamamlandı. Sunucudan yanıt bekleniyor...";
+                }
+            }
+
+            console.log("Yükleme:", percent + "%", loadedMB + " MB");
+        },
         async add() {
             try {
-                const config = {
-                    headers: {
-                        "RequestVerificationToken": VerifyToken
-                    }
-                };
+
                 const url = "/Soru/AddSoru";
                 const data = this.createFormData();
 
-                startLoader();
-                console.log(data);
-                console.log("FormData içeriği:", [...data.entries()]);
+                this.showUploadProgress();
 
                 const response = await axios.post(url, data, {
                     headers: {
                         "RequestVerificationToken": VerifyToken
+                    },
+
+                    timeout: 0,
+
+                    onUploadProgress: (progressEvent) => {
+                        this.updateUploadProgress(progressEvent);
                     }
                 });
 
                 const result = response.data;
+
+                Swal.close();
+
                 Swal.fire({
-                    icon: (result.success || result.isSuccess) ? "success" : "error",
-                    title: (result.success || result.isSuccess) ? "Başarılı" : "Hata",
+                    icon: (result.success || result.isSuccess)
+                        ? "success"
+                        : "error",
+
+                    title: (result.success || result.isSuccess)
+                        ? "Başarılı"
+                        : "Hata",
+
                     text: result.message,
                     confirmButtonColor: "#087c8f"
                 });
@@ -530,12 +624,22 @@
                 }
 
             } catch (error) {
-                console.error(error);
+
+                Swal.close();
+
+                console.error("Ekleme hatası:", error);
 
                 Swal.fire({
                     icon: "error",
                     title: "Hata!",
-                    text: "Ekleme sırasında hata oluştu.",
+                    text:
+                        error.response?.data?.message ||
+                        error.response?.data?.Message ||
+                        (error.response
+                            ? `Sunucu hatası: HTTP ${error.response.status}`
+                            : error.message) ||
+                        "Ekleme sırasında hata oluştu.",
+
                     confirmButtonColor: "#087c8f"
                 });
             }
@@ -616,39 +720,67 @@
 
         async update() {
             try {
-                const config = {
-                    headers: {
-                        "RequestVerificationToken": VerifyToken
-                    }
-                };
 
                 const url = "/Soru/UpdateSoru";
                 const data = this.createFormData();
 
-                startLoader();
+                this.showUploadProgress();
 
-                const result = await SendPostRequest(url, data, config);
+                const response = await axios.post(url, data, {
+                    headers: {
+                        "RequestVerificationToken": VerifyToken
+                    },
+
+                    timeout: 0,
+
+                    onUploadProgress: (progressEvent) => {
+                        this.updateUploadProgress(progressEvent);
+                    }
+                });
+
+                const result = response.data;
+
+                Swal.close();
 
                 Swal.fire({
-                    icon: (result.success || result.isSuccess) ? "success" : "error",
-                    title: (result.success || result.isSuccess) ? "Başarılı" : "Hata",
+                    icon: (result.success || result.isSuccess)
+                        ? "success"
+                        : "error",
+
+                    title: (result.success || result.isSuccess)
+                        ? "Başarılı"
+                        : "Hata",
+
                     text: result.message,
                     confirmButtonColor: "#087c8f"
                 });
 
                 if (result.success || result.isSuccess) {
+
                     this.clearForm();
+
                     this.formAccordionOpen = false;
+
                     await this.getAll();
                 }
 
             } catch (error) {
-                console.error(error);
+
+                Swal.close();
+
+                console.error("Güncelleme hatası:", error);
 
                 Swal.fire({
                     icon: "error",
                     title: "Hata!",
-                    text: "Güncelleme sırasında hata oluştu.",
+                    text:
+                        error.response?.data?.message ||
+                        error.response?.data?.Message ||
+                        (error.response
+                            ? `Sunucu hatası: HTTP ${error.response.status}`
+                            : error.message) ||
+                        "Güncelleme sırasında hata oluştu.",
+
                     confirmButtonColor: "#087c8f"
                 });
             }
